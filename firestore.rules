@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /medicalProfiles/{profileId} {
+      allow read: if request.auth != null
+        && resource.data.ownerUserId == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUserId == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.ownerUserId == request.auth.uid
+        && request.resource.data.ownerUserId == request.auth.uid;
+      allow delete: if request.auth != null
+        && resource.data.ownerUserId == request.auth.uid;
+
+      match /documents/{documentId} {
+        function ownsParentProfile() {
+          return request.auth != null
+            && get(/databases/$(database)/documents/medicalProfiles/$(profileId))
+              .data.ownerUserId == request.auth.uid;
+        }
+
+        allow read, delete: if ownsParentProfile();
+        allow create, update: if ownsParentProfile()
+          && request.resource.data.profileId == profileId
+          && request.resource.data.id == documentId;
+      }
+
+      match /visits/{visitId} {
+        function ownsParentProfile() {
+          return request.auth != null
+            && get(/databases/$(database)/documents/medicalProfiles/$(profileId))
+              .data.ownerUserId == request.auth.uid;
+        }
+
+        allow read, delete: if ownsParentProfile();
+        allow create, update: if ownsParentProfile()
+          && request.resource.data.keys().hasOnly([
+            'consultationDate',
+            'doctorName',
+            'facilityName',
+            'reasonForVisit',
+            'diagnosis',
+            'prescribedMedications',
+            'doctorNotes',
+            'updatedAt'
+          ])
+          && request.resource.data.consultationDate is timestamp
+          && request.resource.data.prescribedMedications is list;
+      }
+
+      match /measurements/{measurementId} {
+        function ownsParentProfile() {
+          return request.auth != null
+            && get(/databases/$(database)/documents/medicalProfiles/$(profileId))
+              .data.ownerUserId == request.auth.uid;
+        }
+
+        allow read, delete: if ownsParentProfile();
+        allow create, update: if ownsParentProfile()
+          && request.resource.data.keys().hasOnly([
+            'type',
+            'value',
+            'secondaryValue',
+            'unit',
+            'recordedAt',
+            'notes'
+          ])
+          && request.resource.data.type is string
+          && request.resource.data.value is number
+          && request.resource.data.unit is string
+          && request.resource.data.recordedAt is timestamp;
+      }
+    }
+
+    match /sharingSessions/{sessionId} {
+      allow read: if request.auth != null && resource.data.ownerUserId == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUserId == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.ownerUserId == request.auth.uid
+        && request.resource.data.ownerUserId == request.auth.uid;
+      allow delete: if request.auth != null
+        && resource.data.ownerUserId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

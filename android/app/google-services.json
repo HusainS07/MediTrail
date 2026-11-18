@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "437175949366",
+    "project_id": "meditrail-70a6c",
+    "storage_bucket": "meditrail-70a6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:437175949366:android:870524733452f15933a097",
+        "android_client_info": {
+          "package_name": "com.example.meditrial"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "437175949366-qegtc9ioe3asa9a4pg6bg3e79fup7b5h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8QZJOKGnlWd45DYzHlXoXWXaYHfk6-wU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "437175949366-qegtc9ioe3asa9a4pg6bg3e79fup7b5h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

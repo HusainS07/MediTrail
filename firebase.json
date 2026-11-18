@@ -1,0 +1,29 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "meditrail-70a6c",
+          "appId": "1:437175949366:android:870524733452f15933a097",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "meditrail-70a6c",
+          "configurations": {
+            "android": "1:437175949366:android:870524733452f15933a097",
+            "ios": "1:437175949366:ios:20d9f407ef069ff333a097",
+            "macos": "1:437175949366:ios:20d9f407ef069ff333a097",
+            "web": "1:437175949366:web:62f0ea5e44e202a433a097",
+            "windows": "1:437175949366:web:ec93a417ddd95a3933a097"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}
